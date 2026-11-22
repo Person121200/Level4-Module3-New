@@ -47,33 +47,47 @@ public class RainbowZombieCongaLine {
 
 	// Make the passed in zombie the first Zombie in the conga line!
 	public void engine(Zombie dancer) {
-		head.setValue(dancer);
-		congaLine.setHead(head);
+		Node<Zombie> next = congaLine.getHead();
+		Node<Zombie> dance = new Node<>(dancer);
+		next.setPrev(dance);
+		dance.setNext(next);
+		congaLine.setHead(dance);
+		
 	}
 
 	// Make the passed in zombie the last Zombie in the conga line!
 	public void caboose(Zombie dancer) {
-		head.setValue(dancer);
-		congaLine.setTail(head);
+		Node<Zombie> next = congaLine.getTail();
+		Node<Zombie> dance = new Node<>(dancer);
+		next.setNext(dance);
+		dance.setPrev(next);
+		congaLine.setTail(dance);
+		
 	}
 
 	// Place the zombie at the designated position in the conga line!
 	public void jumpInTheLine(Zombie dancer, int position) {
-		Node<Zombie> next = head;
+		Node<Zombie> next = congaLine.getHead();
 		Node<Zombie> Dancer = new Node<>(dancer);
 		if(position ==1) {
-			Dancer.setNext(next);
-			congaLine.setHead(Dancer);
+			engine(dancer);
 			return;
 			
 		}
-		for (int i = 0; i < position - 1; i++) {
+		if(position ==congaLine.size()+1) {
+			caboose(dancer);
+			return;
+			
+		}
+		for (int i = 0; i < position -1; i++) {
 			next = next.getNext();
 		}
 		// System.out.print(next.getValue());
 		Node<Zombie> prev = next.getPrev();
 		prev.setNext(Dancer);
+		Dancer.setPrev(prev);
 		Dancer.setNext(next);
+		next.setPrev(Dancer);
 	}
 
 	/*
@@ -128,25 +142,33 @@ public class RainbowZombieCongaLine {
 	 * one to the front, one to the end and one in the middle.
 	 */
 	public void brains(Zombie dancer) {
-		double middleValue = 0;
+		int middleValue = 0;
 		Node<Zombie> front = new Node<>(dancer);
 		Node<Zombie> middle = new Node<>(dancer);
 		Node<Zombie> back = new Node<>(dancer);
 		Node<Zombie> prev = congaLine.getTail();
 		Node<Zombie> next = congaLine.getHead();
 		front.setNext(next);
+		next.setPrev(front);
 		congaLine.setHead(front);
 		
 		back.setPrev(prev);
+		prev.setNext(back);
 		congaLine.setTail(back);
-		if(congaLine.size() %2 ==0) {
-			middleValue = congaLine.size()/2;
-		}
-		else {
-			middleValue = (congaLine.size()/2)+0.5;
-		}
-		for(double i = 0; i<middleValue; i++) {
-			
+		middleValue = (congaLine.size()/2);
+
+		for(int i = 0; i<=middleValue; i++) {
+			if(i == middleValue) {
+				prev=next.getPrev();
+				prev.setNext(middle);
+				middle.setPrev(prev);
+				middle.setNext(next);
+				next.setPrev(middle);
+			}
+			else {
+				next = next.getNext();
+
+			}
 		}
 
 	}
@@ -155,8 +177,15 @@ public class RainbowZombieCongaLine {
 	 * Add the passed in zombie to the front and then add one zombie of each hat
 	 * color to the end of the line.
 	 */
-	public void rainbowBrains(Zombie dancer) {
+	ZombieHatColor[] hats = ZombieHatColor.values();
 
+	public void rainbowBrains(Zombie dancer) {
+		engine(dancer);
+		for(int i =0; i<hats.length; i++) {
+			caboose(new Zombie(hats[i]));
+			
+		}
+		
 	}
 
 	public LinkedList<Zombie> getCongaLine() {
