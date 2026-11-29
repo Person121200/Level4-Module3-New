@@ -1,7 +1,5 @@
 package _06_How_Many_Are_Smaller_Than_Me;
 
-import _05_Intro_to_AVL_Trees.AVLNode;
-import _05_Intro_to_AVL_Trees.AVLTree;
 
 public class HowManyAreSmallerThanMe {
 
@@ -15,7 +13,11 @@ public class HowManyAreSmallerThanMe {
      */
 
     public int howManyAreSmallerThanMe(AVLTree<Integer> avlTree, int me) {
-
+    	int count = 0;
+    	Node<AVLTree> temp;
+    	while(true) {
+    		avlTree.search(me).getLeft();
+    	}
         return 0;
 
     }

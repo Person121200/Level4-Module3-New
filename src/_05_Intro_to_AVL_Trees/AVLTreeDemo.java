@@ -31,7 +31,28 @@ public class AVLTreeDemo {
      */
 
     public static void main(String[] args) {
-
+    	BinaryTree<Integer> binary = new BinaryTree<>();
+    	AVLTree<Integer> avl = new AVLTree<>();
+    	binary.insert(1);
+    	binary.insert(5);
+    	binary.insert(10);
+    	binary.insert(5);
+    	binary.insert(50);
+    	binary.insert(-5);
+    	binary.delete(50);
+    	binary.delete(-5);
+    	
+    	
+    	avl.insert(1);
+    	avl.insert(5);
+    	avl.insert(10);
+    	avl.insert(5);
+    	avl.insert(50);
+    	avl.insert(-5);    	
+    	avl.delete(50);
+    	avl.delete(-5);
+    	binary.printVertical();
+    	avl.printVertical();
     }
 
 }
