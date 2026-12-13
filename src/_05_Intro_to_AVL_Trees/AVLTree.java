@@ -24,7 +24,7 @@ public class AVLTree<T extends Comparable<T>> extends BinaryTree<T> {
             return null;
 
         } else {
-            System.out.println("FOUND VALUE: " + nodeQuery.getValue());
+//            System.out.println("FOUND VALUE: " + nodeQuery.getValue());
             return nodeQuery;
         }
 
